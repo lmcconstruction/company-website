@@ -13,6 +13,7 @@ export default function ContactForm({
 }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
   const [projectType, setProjectType] = useState("");
   const [message, setMessage] = useState("");
   const [status, setStatus] = useState<Status>("idle");
@@ -35,6 +36,7 @@ export default function ContactForm({
           from_name: "LMC Construction website",
           name,
           email,
+          phone,
           inquiring_about: inquiryProject || undefined,
           project_type: projectType,
           message,
@@ -45,6 +47,7 @@ export default function ContactForm({
         setStatus("sent");
         setName("");
         setEmail("");
+        setPhone("");
         setProjectType("");
         setMessage("");
       } else {
@@ -102,25 +105,42 @@ export default function ContactForm({
         </label>
       </div>
 
-      <label className="block text-sm">
-        <span className="sr-only">Project type</span>
-        <select
-          value={projectType}
-          onChange={(e) => setProjectType(e.target.value)}
-          className="underline-field"
-        >
-          <option value="" className="text-[var(--ink)]">
-            Project type
-          </option>
-          <option className="text-[var(--ink)]">Custom home</option>
-          <option className="text-[var(--ink)]">Addition</option>
-          <option className="text-[var(--ink)]">
-            Kitchen or bath remodel
-          </option>
-          <option className="text-[var(--ink)]">Structural repair</option>
-          <option className="text-[var(--ink)]">Not sure yet</option>
-        </select>
-      </label>
+      <div className="grid gap-8 sm:grid-cols-2">
+        <label className="block text-sm">
+          <span className="sr-only">Phone</span>
+          <input
+            required
+            value={phone}
+            onChange={(e) => setPhone(e.target.value)}
+            placeholder="Phone*"
+            className="underline-field"
+            type="tel"
+            autoComplete="tel"
+            inputMode="tel"
+            pattern="[0-9()+.\- ]{10,}"
+            title="Please enter a phone number, including area code"
+          />
+        </label>
+        <label className="block text-sm">
+          <span className="sr-only">Project type</span>
+          <select
+            value={projectType}
+            onChange={(e) => setProjectType(e.target.value)}
+            className="underline-field"
+          >
+            <option value="" className="text-[var(--ink)]">
+              Project type
+            </option>
+            <option className="text-[var(--ink)]">Custom home</option>
+            <option className="text-[var(--ink)]">Addition</option>
+            <option className="text-[var(--ink)]">
+              Kitchen or bath remodel
+            </option>
+            <option className="text-[var(--ink)]">Structural repair</option>
+            <option className="text-[var(--ink)]">Not sure yet</option>
+          </select>
+        </label>
+      </div>
 
       <label className="block text-sm">
         <span className="sr-only">Message</span>
