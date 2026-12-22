@@ -35,6 +35,10 @@ export const PROJECTS: Project[] = [
       "/images/cliff-progress-foundation.jpg",
       "/images/cliff-progress-exterior-wrap.jpg",
       "/images/cliff-progress-interior-framing.jpg",
+      "/images/cliff-progress-masonry-scaffold.jpg",
+      "/images/cliff-progress-stone-detail.jpg",
+      "/images/cliff-progress-rear-shingles.jpg",
+      "/images/cliff-progress-front-exterior.jpg",
     ],
     gallery: [
       "/images/cliff-render-front.jpg",
