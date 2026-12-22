@@ -7,6 +7,7 @@ export type Project = {
   forSale?: boolean;
   sold?: boolean;
   renders?: boolean;
+  clientProject?: boolean;
   cover: string;
   gallery: string[];
   progressGallery?: string[];
@@ -48,6 +49,32 @@ export const PROJECTS: Project[] = [
     ],
     description:
       "A new custom home taking shape in Homewood. The front elevation pairs cedar-shingle gables with a stone-and-brick base, while the rear opens onto an arched, covered porch. Inside, the main floor is built around an open kitchen with a coffee bar and walk-in pantry, a fireplace-anchored living room with built-in shelving, and a private primary suite with a freestanding tub and walk-in shower. The finished basement adds a lounge, a dining and game room, a home office, and a full gym. The home offers 5 bedrooms, 5.5 bathrooms, over 5,000 square feet of living space, a detached garage, a workout/cinema room, and more than 600 square feet of outdoor living space. The first set of images are architectural renderings; the construction progress photos below show the build as it comes together. We're open to inquiries.",
+  },
+  {
+    slug: "mountain-brook-garage",
+    title: "Mountain Brook Garage",
+    location: "Mountain Brook, AL",
+    status: "current",
+    phase: "Under construction",
+    clientProject: true,
+    cover: "/images/mb-garage-cover.jpg",
+    details: [
+      { label: "Project type", value: "Detached garage remodel" },
+      { label: "Exterior", value: "Cedar shake siding" },
+      { label: "Upstairs", value: "Guest room + full bath" },
+    ],
+    progressGallery: [
+      "/images/mb-garage-demo.jpg",
+      "/images/mb-garage-framing.jpg",
+      "/images/mb-garage-front.jpg",
+      "/images/mb-garage-side.jpg",
+      "/images/mb-garage-side-entry.jpg",
+      "/images/mb-garage-cedar-detail.jpg",
+      "/images/mb-garage-stairs.jpg",
+    ],
+    gallery: [],
+    description:
+      "A full remodel of a detached garage in Mountain Brook. We took the existing structure down to the frame, built out a new second story, and wrapped the whole building in natural cedar shake siding with painted trim, oval accent windows, and a shingled roof with exposed rafter tails. Upstairs, the space is being finished as a full guest suite with a bedroom and full bathroom, reached by a new exterior staircase. The photos below follow the project from demolition through framing and siding.",
   },
   {
     slug: "mt-royal",
