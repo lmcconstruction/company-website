@@ -94,16 +94,18 @@ export default async function ProjectDetailPage({
           </dl>
         )}
 
-        <div className="mt-14">
-          <p className="font-display text-2xl text-[var(--forest-deep)]">
-            {project.renders ? "Renderings" : "Gallery"}
-          </p>
-          <div className="mt-6">
-            <div className="bg-[var(--forest-deep)] p-4 md:p-6">
-              <Gallery images={galleryImages} />
+        {galleryImages.length > 0 && (
+          <div className="mt-14">
+            <p className="font-display text-2xl text-[var(--forest-deep)]">
+              {project.renders ? "Renderings" : "Gallery"}
+            </p>
+            <div className="mt-6">
+              <div className="bg-[var(--forest-deep)] p-4 md:p-6">
+                <Gallery images={galleryImages} />
+              </div>
             </div>
           </div>
-        </div>
+        )}
 
         {progressImages.length > 0 && (
           <div className="mt-14">
@@ -122,7 +124,7 @@ export default async function ProjectDetailPage({
           </div>
         )}
 
-        {!project.renders && (
+        {!project.renders && !project.clientProject && (
           <div className="mt-14 border-t border-[var(--forest-deep)]/10 pt-10">
             <p className="font-display text-2xl text-[var(--forest-deep)]">
               Floor plans
@@ -141,12 +143,23 @@ export default async function ProjectDetailPage({
         )}
 
         <div className="mt-16 flex flex-wrap items-center gap-8 border-t border-[var(--forest-deep)]/10 pt-10">
-          <p className="font-display text-xl text-[var(--forest-deep)]">
-            Interested in {project.title}?
-          </p>
-          <ArrowLink href={`/contact?project=${encodeURIComponent(project.title)}`}>
-            Inquire about this home
-          </ArrowLink>
+          {project.clientProject ? (
+            <>
+              <p className="font-display text-xl text-[var(--forest-deep)]">
+                Planning a project like this?
+              </p>
+              <ArrowLink href="/contact">Start a conversation</ArrowLink>
+            </>
+          ) : (
+            <>
+              <p className="font-display text-xl text-[var(--forest-deep)]">
+                Interested in {project.title}?
+              </p>
+              <ArrowLink href={`/contact?project=${encodeURIComponent(project.title)}`}>
+                Inquire about this home
+              </ArrowLink>
+            </>
+          )}
         </div>
 
         <div className="mt-10">
